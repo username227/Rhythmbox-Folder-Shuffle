@@ -1,0 +1,52 @@
+name: Experimental queue checks
+on:
+  push:
+    branches: [playlist-free-queue]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m compileall -q foldershuffle
+      - run: python -m unittest discover -s tests -v
+  native-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rhythmbox and GTK runtime
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y rhythmbox rhythmbox-plugins gir1.2-rb-3.0 gir1.2-soup-3.0 python3-gi-cairo xvfb xauth dbus-x11
+      - name: Launch Rhythmbox with experimental plugin
+        shell: bash
+        run: |
+          export XDG_DATA_HOME="$RUNNER_TEMP/rb-data"
+          export XDG_CONFIG_HOME="$RUNNER_TEMP/rb-config"
+          export XDG_CACHE_HOME="$RUNNER_TEMP/rb-cache"
+          export XDG_STATE_HOME="$RUNNER_TEMP/rb-state"
+          mkdir -p "$XDG_DATA_HOME/rhythmbox/plugins" "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME" "$XDG_STATE_HOME"
+          cp -a foldershuffle "$XDG_DATA_HOME/rhythmbox/plugins/"
+          xvfb-run -a dbus-run-session -- bash -c '
+            gsettings set org.gnome.rhythmbox.plugins active-plugins "[\"foldershuffle\"]"
+            rhythmbox >"$RUNNER_TEMP/rb-native.log" 2>&1 &
+            pid=$!
+            trap "kill $pid 2>/dev/null || true" EXIT
+            for i in $(seq 1 30); do
+              if grep -q "Folder Shuffle 2.0-test4 activated" "$RUNNER_TEMP/rb-native.log"; then
+                cat "$RUNNER_TEMP/rb-native.log"
+                kill -0 "$pid"
+                exit 0
+              fi
+              kill -0 "$pid" || break
+              sleep 1
+            done
+            cat "$RUNNER_TEMP/rb-native.log"
+            exit 1
+          '
