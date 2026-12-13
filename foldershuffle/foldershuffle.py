@@ -1,4 +1,4 @@
-"""Folder Shuffle 2.0-test4: a native source, never a generated playlist."""
+"""Folder Shuffle 2.0: a native source, never a generated playlist."""
 import json
 import logging
 import os
@@ -13,7 +13,7 @@ import cairo
 from gi.repository import GObject, Gio, GLib, Gtk, Gdk, GdkPixbuf, Peas, RB
 
 LOG = logging.getLogger('rhythmbox-folder-shuffle')
-VERSION = '2.0-test4'
+VERSION = '2.0'
 PLAYLIST_NAME = 'Continuous Folder Shuffle'
 QUEUE_NAME = 'Folder Shuffle Queue'
 STATE = Path(os.environ.get('XDG_STATE_HOME') or Path.home() / '.local/state') / 'rhythmbox-shuffle-state'

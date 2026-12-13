@@ -1,7 +1,7 @@
-name: Experimental queue checks
+name: Queue checks
 on:
   push:
-    branches: [playlist-free-queue]
+    branches: [main, playlist-free-queue]
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,7 +24,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y rhythmbox rhythmbox-plugins gir1.2-rb-3.0 gir1.2-soup-3.0 python3-gi-cairo xvfb xauth dbus-x11
-      - name: Launch Rhythmbox with experimental plugin
+      - name: Launch Rhythmbox with plugin
         shell: bash
         run: |
           export XDG_DATA_HOME="$RUNNER_TEMP/rb-data"
@@ -39,7 +39,7 @@ jobs:
             pid=$!
             trap "kill $pid 2>/dev/null || true" EXIT
             for i in $(seq 1 30); do
-              if grep -q "Folder Shuffle 2.0-test4 activated" "$RUNNER_TEMP/rb-native.log"; then
+              if grep -q "Folder Shuffle 2.0 activated" "$RUNNER_TEMP/rb-native.log"; then
                 cat "$RUNNER_TEMP/rb-native.log"
                 kill -0 "$pid"
                 exit 0

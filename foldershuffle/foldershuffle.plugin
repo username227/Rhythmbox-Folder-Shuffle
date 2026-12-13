@@ -2,8 +2,8 @@
 Loader=python3
 Module=foldershuffle
 IAge=2
-Name=Continuous Folder Shuffle (2.0 test4)
+Name=Continuous Folder Shuffle
 Description=Playlist-free folder shuffle with native queue, resume, reshuffle and new shuffle.
 Authors=Community plugin draft
 Copyright=Copyright 2026
-Version=2.0-test4
+Version=2.0
