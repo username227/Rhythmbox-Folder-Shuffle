@@ -4,16 +4,15 @@ This plugin adds **Continuous Folder Shuffle** to Rhythmbox, playing entire fold
 
 ## Features
 
-- Adds a **Shuffle Folders** button next to Rhythmbox's shuffle button. Folder shuffle can also be started using **Tools → Start / Reshuffle Folders**.
-- Each time a folder shuffle is started or restarted, the folder playback order is randomized.
+- The **Shuffle Folders** toolbar button resumes a saved session, or starts one if none exists. Open **Folder Shuffle Queue** in the sidebar or choose **Tools → View Folder Shuffle Queue** to see it.
+- **New Shuffle** builds a fresh queue from the last selected Music view or regular playlist. **Reshuffle** randomizes the saved selection without picking up changes to the current filters.
 - Playback begins with the first track of a randomly selected folder. Each folder plays in disc and track order before the next folder begins, regardless of the order displayed in the music library.
 - Folders do not repeat until all eligible folders have played; then another randomized sequence begins.
-- **Every eligible track from the current filtered selection is included in the generated playlist.** There is no arbitrary folder or track-count limit.
-- For large music libraries, the playlist is populated incrementally to maintain Rhythmbox responsiveness. Playback can begin before playlist generation is complete.
+- **Every eligible track from the current filtered selection is included in the queue.** There is no arbitrary folder or track-count limit.
 - The plugin respects the currently displayed library filters. For example, selecting Classical includes only eligible tracks from that genre.
-- The current library view and filters are preserved while playing. The playing track is highlighted and scrolled into view when present in the selected view.
-- Starting a new shuffle replaces the previously generated playlist. **To preserve an existing playlist, rename it before reshuffling.**
-- The plugin saves shuffle-session information to support recovery across Rhythmbox restarts. Exact playback-position restoration is handled separately by the Session Restore plugin.
+- The current library view and filters are preserved while playing. The queue highlights the playing folder and, when expanded, the playing track.
+- Shuffle 2.0 uses a dedicated queue instead of generating a playlist. Existing playlists are left intact.
+- The queue and playback position are saved across restarts. Select **Resume Shuffle** in the queue to pick up where you left off.
 
 ## Shuffling Methodology
 
@@ -45,7 +44,7 @@ Restart Rhythmbox, open **Preferences → Plugins**, and enable the plugin.
 
 ## Full Plugins Collection
 Check out my additional Rhythmbox plugins:
-- [Album Shuffle](https://github.com/username227/Rhythmbox-Album-Shuffle/edit/main/README.md) - Shuffle by Album
+- [Album Shuffle](https://github.com/username227/Rhythmbox-Album-Shuffle) - Shuffle by Album
 - [Album Artist Filter](https://github.com/username227/Rhythmbox-AlbumArtist-Filter) - filter songs by Album Artist instead of Artist
 - [Now Playing Sidebar](https://github.com/username227/Rhythmbox-Now-Playing-Sidebar) - Adds a visible Now Playing box to the left sidebar
 - [Session Restore](https://github.com/username227/Rhythmbox-Session-Restore) - Remembers the last song and playlist currently playing when Rhythmbox restarts
